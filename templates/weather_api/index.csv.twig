@@ -1,0 +1,13 @@
+{% autoescape false -%}
+city,country,date,celsius,fahrenheit
+{{- '\n' -}}
+{% for measurement in measurements -%}
+    {{- '"' ~ city|replace({'"': '""'}) ~ '",' -}}
+    {{- '"' ~ country|replace({'"': '""'}) ~ '",' -}}
+    {{- measurement.date|date('Y-m-d') ~ ',' -}}
+    {{- measurement.celsius ~ ',' -}}
+    {{- measurement.fahrenheit ~ '\n' -}}
+{% endfor -%}
+{% endautoescape -%}
+
+

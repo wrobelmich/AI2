@@ -1,0 +1,26 @@
+{% autoescape false -%}
+{% set json_escape = {
+    '\\': '\\\\',
+    '"': '\\"',
+    "\n": '\\n',
+    "\r": '\\r',
+    "\t": '\\t'
+} -%}
+{
+    "city": "{{ city|replace(json_escape) }}",
+    "country": "{{ country|replace(json_escape) }}",
+    "measurements": [
+{% for measurement in measurements %}
+        {
+            "date": "{{ measurement.date|date('Y-m-d') }}",
+            "celsius": "{{ measurement.celsius|replace(json_escape) }}",
+            "fahrenheit": "{{ measurement.fahrenheit|replace(json_escape) }}"
+        }{% if not loop.last %},{% endif %}
+
+{% endfor %}
+    ]
+}
+{% endautoescape -%}
+
+
+
