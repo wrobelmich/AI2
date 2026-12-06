@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Formularz tekstowy{% endblock %}
+
+{% block body %}
+    <h1>Formularz tekstowy</h1>
+
+    {{ form(form) }}
+
+    {% if text is not null %}
+        <h2>Przesłany tekst</h2>
+        <p>{{ text }}</p>
+        <p>{{ text|raw }}</p>
+    {% endif %}
+{% endblock %}
+
+
+

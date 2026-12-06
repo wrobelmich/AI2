@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Prognoza Open-Meteo{% endblock %}
+
+{% block body %}
+    <h1>Prognoza Open-Meteo</h1>
+
+    {{ form(form) }}
+
+    {% if error %}
+        <p class="alert alert-danger">{{ error }}</p>
+    {% endif %}
+
+    {% if forecast %}
+        <h2>Prognoza dzienna (UTC)</h2>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Data</th>
+                    <th>Temperatura maks. (°C)</th>
+                    <th>Temperatura min. (°C)</th>
+                    <th>Suma opadów (mm)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for date in forecast.daily.time %}
+                    <tr>
+                        <td>{{ date }}</td>
+                        <td>{{ forecast.daily.temperature_2m_max[loop.index0] }}</td>
+                        <td>{{ forecast.daily.temperature_2m_min[loop.index0] }}</td>
+                        <td>{{ forecast.daily.precipitation_sum[loop.index0] }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <p>Dane: <a href="https://open-meteo.com/">Open-Meteo</a></p>
+    {% endif %}
+{% endblock %}
+
+
